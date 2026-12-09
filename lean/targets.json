@@ -24,6 +24,30 @@
           "value": "在论文的宇称约定下，距离四足以纠正单个马约拉纳模上的错误。这个下界与 Hastings 的十六模构造共同确定了码距为四且逻辑量子比特数为正时所需的最少模数。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound permits fourteen. Odd lengths contradict self-orthogonality of parity, and length zero and zero logical count fail the strict dimension condition.",
+        "correspondence": {
+          "conclusion": "Each admissible subspace has a vector in its dot-product orthogonal complement outside the subspace with Hamming weight strictly below four.",
+          "correspondence": "The paper assumes even length and uses distance greater than two as a successful distance-four search. Self-orthogonality of the parity vector gives even length, and orthogonality to parity gives even logical weights.",
+          "definitions": "Sections I.A and I.B identify stabilizers with binary labels, give the independent stabilizer dimension and specify distance by the least weight of a nontrivial commuting logical operator.",
+          "hypotheses": "The frozen target requires at most fourteen modes, a binary self-orthogonal stabilizer subspace, membership of the all-ones parity vector, and twice the subspace dimension strictly below the length.",
+          "reviewer": "site-review-n0r4_cA9amgjCQubgwXdgGRWhgifqBG_USvhadS_MpU",
+          "scope": "The exclusion covers degenerate and nondegenerate codes within the paper’s parity convention. The sixteen-mode construction is supplied by Hastings’s Eq. (II.6) and Fig. II.1(B).",
+          "source_statement": "Section II.B, PDF page 5, states Hastings’s belief that sixteen is the minimum mode count for distance four with positive logical count. The registered proposition is the exclusion below sixteen."
+        },
+        "dependencies": "The target imports Mathlib for the finite binary submodule, dot product, finite dimension and Hamming norm. The published paper supplies the interpretation and the separate sixteen-mode construction.",
+        "domains": "n ranges over natural numbers. C is a submodule over ZMod 2 of functions from Fin n to ZMod 2, and v is a vector in that same finite ambient space.",
+        "evidence": {
+          "audit_sha256": "d5f48e48b61d192ba814d36d796fcb9181590651421376bbfab07b78b1f2709f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ff8cb8cb4de7c0b85448077e7624a15aa744fba90d4fa31b181a971877b2e62a"
+        },
+        "nonvacuity": "On four coordinates the span of the all-ones vector is self-orthogonal with dimension one. The vector 1100 is a weight-two logical operator for that space.",
+        "preparer": "site-publication-9245987d835a446f3aabed10193e552449827c98",
+        "reviewer": "site-review-n0r4_cA9amgjCQubgwXdgGRWhgifqBG_USvhadS_MpU",
+        "source_sha256": "71353bd14448354bdc06c2079f1424b933b87ae5defdc08f319fe8fe777c7cfe",
+        "target_digest": "efd099d80decc8fc7268d76f447c4ea384e42f7b4105f6297315da1ee40547a7"
+      },
       "source": {
         "authors": [
           "Matthew B. Hastings"
@@ -34,7 +58,7 @@
         "revision": "9245987d835a446f3aabed10193e552449827c98",
         "sha256": "71353bd14448354bdc06c2079f1424b933b87ae5defdc08f319fe8fe777c7cfe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "efd099d80decc8fc7268d76f447c4ea384e42f7b4105f6297315da1ee40547a7"
     }
   }
