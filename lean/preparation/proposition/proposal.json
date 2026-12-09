@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every natural number $n\\le 14$ and every subspace $C$ satisfying the conditions below",
+      "id": "modes",
+      "lean_fragment": "∀ n : ℕ, n ≤ 14 → ∀ C : Submodule (ZMod 2) (Fin n → ZMod 2),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The stabilizer space is a binary linear subspace $C\\le\\mathbb{F}_2^n$ that is self-orthogonal for the usual dot product, so $x\\cdot y=0$ for all $x,y\\in C$, including $x=y$.",
+      "id": "self-orthogonality",
+      "lean_fragment": "(∀ x ∈ C, ∀ y ∈ C, x ⬝ᵥ y = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The all-ones vector $\\mathbf{1}$ belongs to $C$ and represents fermion parity.",
+      "id": "parity",
+      "lean_fragment": "(fun _ => 1) ∈ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The logical-qubit count $K=n/2-\\dim C$ is positive, equivalently $2\\dim C<n$.",
+      "id": "logical-count",
+      "lean_fragment": "2 * Module.finrank (ZMod 2) C < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The space $C^\\perp$ consists of the vectors orthogonal to every element of $C$, and the code distance is the minimum Hamming weight on $C^\\perp\\setminus C$.",
+      "id": "logical-operator",
+      "lean_fragment": "(∀ x ∈ C, x ⬝ᵥ v = 0) ∧ v ∉ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists $v\\in C^\\perp\\setminus C$ with Hamming weight $\\operatorname{wt}(v)<4$.",
+      "id": "distance",
+      "lean_fragment": "∃ v : Fin n → ZMod 2, (∀ x ∈ C, x ⬝ᵥ v = 0) ∧ v ∉ C ∧ hammingNorm v < 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9245987d835a446f3aabed10193e552449827c98",
+  "reading": {
+    "en": {
+      "contribution": "The target isolates the exclusion below sixteen modes and expresses it by a logical operator of Hamming weight below four in every eligible stabilizer space.",
+      "credit": "Matthew B. Hastings stated the conjecture and constructed the sixteen-mode code in 2017. The cited TrureTuring declaration proves the exclusion for the registered binary formulation.",
+      "motivation": "A distance-four Majorana code can correct an error on a single mode under the paper’s parity convention. The question concerns the minimum mode count for such a code with a logical qubit.",
+      "statement": "Prove or disprove that every fermion-parity-stabilized Majorana code on at most fourteen modes that encodes at least one logical qubit has distance less than four. Equivalently, in the binary stabilizer description, for every natural number $n\\le 14$ and every subspace $C$ satisfying the conditions below, there exists $v\\in C^\\perp\\setminus C$ with Hamming weight $\\operatorname{wt}(v)<4$.",
+      "title": "Hastings’s conjecture on distance-four Majorana codes with at most fourteen modes"
+    },
+    "zh": {
+      "contribution": "冻结命题将十六模以下的排除结论表述为低重量见证。每个满足假设的稳定子空间都存在汉明重量小于四的逻辑算符。",
+      "credit": "Matthew B. Hastings 于 2017 年提出猜想，并在同节给出十六模构造。所引 TrureTuring 固定声明证明了登记的二元稳定子排除命题。",
+      "motivation": "按论文的费米子宇称约定，码距四足以纠正单个马约拉纳模上的错误。这里关心能编码逻辑量子比特的这类码所需的最少模数。",
+      "statement": "证明或否证下列命题。在至多十四个马约拉纳模上，若稳定子群包含费米子宇称算符且编码至少一个逻辑量子比特，则码距小于四。在二元稳定子描述中，对每个满足 $n\\le 14$ 的自然数 $n$ 及每个满足下述条件的子空间 $C$，存在 $v\\in C^\\perp\\setminus C$，使其汉明重量 $\\operatorname{wt}(v)<4$。",
+      "title": "Hastings 关于至多十四模的马约拉纳稳定子码达不到距离四的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174518-7641-HastingsMajoranaFourteenModeDistanceFour",
+  "review_scope": {
+    "boundary_cases": "The bound permits fourteen. Odd lengths contradict self-orthogonality of parity, and length zero and zero logical count fail the strict dimension condition.",
+    "correspondence": {
+      "conclusion": "Each admissible subspace has a vector in its dot-product orthogonal complement outside the subspace with Hamming weight strictly below four.",
+      "correspondence": "The paper assumes even length and uses distance greater than two as a successful distance-four search. Self-orthogonality of the parity vector gives even length, and orthogonality to parity gives even logical weights.",
+      "definitions": "Sections I.A and I.B identify stabilizers with binary labels, give the independent stabilizer dimension and specify distance by the least weight of a nontrivial commuting logical operator.",
+      "hypotheses": "The frozen target requires at most fourteen modes, a binary self-orthogonal stabilizer subspace, membership of the all-ones parity vector, and twice the subspace dimension strictly below the length.",
+      "reviewer": "site-review-n0r4_cA9amgjCQubgwXdgGRWhgifqBG_USvhadS_MpU",
+      "scope": "The exclusion covers degenerate and nondegenerate codes within the paper’s parity convention. The sixteen-mode construction is supplied by Hastings’s Eq. (II.6) and Fig. II.1(B).",
+      "source_statement": "Section II.B, PDF page 5, states Hastings’s belief that sixteen is the minimum mode count for distance four with positive logical count. The registered proposition is the exclusion below sixteen."
+    },
+    "dependencies": "The target imports Mathlib for the finite binary submodule, dot product, finite dimension and Hamming norm. The published paper supplies the interpretation and the separate sixteen-mode construction.",
+    "domains": "n ranges over natural numbers. C is a submodule over ZMod 2 of functions from Fin n to ZMod 2, and v is a vector in that same finite ambient space.",
+    "nonvacuity": "On four coordinates the span of the all-ones vector is self-orthogonal with dimension one. The vector 1100 is a weight-two logical operator for that space.",
+    "preparer": "site-publication-9245987d835a446f3aabed10193e552449827c98",
+    "reviewer": "site-review-n0r4_cA9amgjCQubgwXdgGRWhgifqBG_USvhadS_MpU",
+    "source_sha256": "71353bd14448354bdc06c2079f1424b933b87ae5defdc08f319fe8fe777c7cfe",
+    "target_digest": "efd099d80decc8fc7268d76f447c4ea384e42f7b4105f6297315da1ee40547a7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthew B. Hastings"
+    ],
+    "locator": "Section II.B, PDF p. 5, the paragraph beginning “Eq. II.4 shows” and ending “the minimum number of modes to have d = 4, K > 0” (c.tex, lines 272–273).",
+    "path": "README.md",
+    "prior_credit": "Matthew B. Hastings proposed the lower bound after a non-exhaustive search with fourteen modes and six independent stabilizers. His sixteen-mode Hamming Majorana code in the same section attains distance four with three logical qubits. TrureTuring’s cited fixed Lean declaration proves the lower bound for all parity-stabilized codes with at most fourteen modes and a positive logical-qubit count.",
+    "revision": "9245987d835a446f3aabed10193e552449827c98",
+    "sha256": "71353bd14448354bdc06c2079f1424b933b87ae5defdc08f319fe8fe777c7cfe"
+  },
+  "source_digest": "71353bd14448354bdc06c2079f1424b933b87ae5defdc08f319fe8fe777c7cfe",
+  "sources": {
+    "README.md": {
+      "sha256": "71353bd14448354bdc06c2079f1424b933b87ae5defdc08f319fe8fe777c7cfe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n/-- Hastings, arXiv:1703.00612v1, Section II.B, p. 5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, n ≤ 14 → ∀ C : Submodule (ZMod 2) (Fin n → ZMod 2),\n    (∀ x ∈ C, ∀ y ∈ C, x ⬝ᵥ y = 0) →\n    (fun _ => 1) ∈ C →\n    2 * Module.finrank (ZMod 2) C < n →\n    ∃ v : Fin n → ZMod 2, (∀ x ∈ C, x ⬝ᵥ v = 0) ∧ v ∉ C ∧ hammingNorm v < 4\n",
+    "state": "preparing",
+    "target_digest": "efd099d80decc8fc7268d76f447c4ea384e42f7b4105f6297315da1ee40547a7"
+  },
+  "target_id": "proposition"
+}

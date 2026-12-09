@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fermion parity and self-orthogonality force even length, so the cutoff includes every admissible length below sixteen.",
+      "clause": "modes",
+      "conclusion": "Each admissible length and subspace must admit a logical operator of weight below four.",
+      "definitions": "The paper’s mode count is the cardinality of Fin n, whose elements index the binary stabilizer coordinates.",
+      "dependencies": "The finite coordinate model follows Section I.A, and the range follows the minimum-mode claim in Section II.B.",
+      "hypotheses": "The cutoff is inclusive and each quantified subspace remains subject to self-orthogonality, parity and positive logical count.",
+      "nonvacuity": "At length four, the span of the all-ones vector has dimension one and satisfies all three subspace hypotheses.",
+      "quantifiers": "The statement quantifies over every natural length at most fourteen and then every stabilizer subspace at that length.",
+      "scope_and_credit": "Hastings gives analytic exclusions through twelve and reports a search at fourteen. The archive registers the combined lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking the same vector twice enforces even weight, including when the all-ones stabilizer is used.",
+      "clause": "self-orthogonality",
+      "conclusion": "The dot-product condition supports the witness in the commutant outside the stabilizer space.",
+      "definitions": "Products of stabilizer bit strings add over the two-element field, and Matrix dot product sums coordinate products in that field.",
+      "dependencies": "The source correspondence uses the binary stabilizer identification from Section I.A, PDF page 2.",
+      "hypotheses": "The antecedent requires both even weights of stabilizers and pairwise commutation, as described in Section I.A.",
+      "nonvacuity": "The span of the four-coordinate all-ones vector is self-orthogonal because its only nonzero vector has even weight.",
+      "quantifiers": "For each chosen stabilizer subspace, both dot-product arguments range independently over its vectors.",
+      "scope_and_credit": "Hastings supplies the stabilizer convention. The frozen Lean statement represents the stabilizer bit strings as a submodule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At odd length the parity vector has dot product one with itself, contradicting the self-orthogonality antecedent.",
+      "clause": "parity",
+      "conclusion": "A witness commuting with every stabilizer also commutes with parity, so its binary weight is even.",
+      "definitions": "The product over all Majorana modes in Section I.B has one in every position of its binary label.",
+      "dependencies": "The parity hypothesis follows Section I.B, PDF page 2, and uses the same dot product as Section I.A.",
+      "hypotheses": "The all-ones vector is required to lie in the stabilizer subspace itself.",
+      "nonvacuity": "At length four, the span of the all-ones vector contains the parity label and has a positive logical count.",
+      "quantifiers": "The parity condition applies to each quantified subspace through the same constant-one vector at that length.",
+      "scope_and_credit": "The paper restricts its optimality discussion to codes with fermion parity in the stabilizer group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality corresponds to zero logical qubits and fails the strict inequality, as does length zero.",
+      "clause": "logical-count",
+      "conclusion": "The dimension inequality makes the orthogonal complement strictly larger than the self-orthogonal stabilizer space.",
+      "definitions": "The number of independent stabilizers is the binary dimension, and Eq. (I.2) subtracts it from half the length.",
+      "dependencies": "This condition uses Eq. (I.2) and the stabilizer bit-string dimension in Section I.A, PDF page 2.",
+      "hypotheses": "At admissible even lengths, at least one logical qubit is equivalent to twice the stabilizer dimension being strictly below the length.",
+      "nonvacuity": "Length four with stabilizer dimension one satisfies twice the dimension being strictly below the length.",
+      "quantifiers": "The strict inequality holds for each length and subspace admitted by the other antecedents.",
+      "scope_and_credit": "The search at fourteen used six independent stabilizers. The target keeps the paper’s positive logical-count condition over all dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector belongs to every stabilizer space. A small-weight stabilizer itself also fails the required set difference.",
+      "clause": "logical-operator",
+      "conclusion": "The witness lies in the orthogonal complement and outside the stabilizer space, so it represents a nontrivial logical operator.",
+      "definitions": "The orthogonal complement represents operators commuting with every stabilizer, and set difference removes all stabilizer labels.",
+      "dependencies": "The logical-operator and weight definitions come from Sections I.A and I.B. The fixed upstream module spells out the same dot-product test.",
+      "hypotheses": "The commutant test uses the ordinary binary dot product because each stabilizer has even weight.",
+      "nonvacuity": "At length four with only parity generating the space, the vector 1100 is orthogonal to parity and is outside that space.",
+      "quantifiers": "The target asks for one vector and requires its dot product to vanish against every vector in the chosen stabilizer space.",
+      "scope_and_credit": "The article and frozen target include degenerate codes. The existential vector belongs to the logical set even if short stabilizers exist.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parity makes logical weights even and membership outside the stabilizers excludes zero, so any witness here has weight two.",
+      "clause": "distance",
+      "conclusion": "An element of the logical set of weight strictly below four gives exactly the requested distance upper bound.",
+      "definitions": "The distance is the minimum Hamming weight in the logical set, and Lean measures a vector’s Hamming weight with hammingNorm.",
+      "dependencies": "Section I.B defines distance by weight, Section II.B states the cutoff, and Section III.A treats d greater than two as search success.",
+      "hypotheses": "The positive logical count ensures the logical set is nonempty, and the quantification permits either degeneracy case.",
+      "nonvacuity": "A parity-only four-mode space has the weight-two witness 1100 and demonstrates an admissible instance.",
+      "quantifiers": "Every choice satisfying the antecedents must admit at least one finite binary vector with all three witness properties.",
+      "scope_and_credit": "The frozen statement is the exclusion below sixteen. The paper supplies the sixteen-mode construction, and the fixed TrureTuring declaration supplies the exclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ff8cb8cb4de7c0b85448077e7624a15aa744fba90d4fa31b181a971877b2e62a",
+  "repository": "lean4human/L4H-20261209-174518-7641-HastingsMajoranaFourteenModeDistanceFour",
+  "reviewer_operation": "site-review-n0r4_cA9amgjCQubgwXdgGRWhgifqBG_USvhadS_MpU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchors account for the whole registered lower bound in Hastings’s Section II.B and its definitions in Sections I.A and I.B. They cover the natural mode cutoff, binary linear space and self-orthogonality, parity, positive logical count, the logical set, and the strict weight conclusion. The adjoining sixteen-mode construction supplies the attainment half of the paper’s minimum statement. The frozen target covers the exclusion half, which is the proposition fixed in the problem archive.",
+  "source_digest": "71353bd14448354bdc06c2079f1424b933b87ae5defdc08f319fe8fe777c7cfe",
+  "target_id": "proposition"
+}
