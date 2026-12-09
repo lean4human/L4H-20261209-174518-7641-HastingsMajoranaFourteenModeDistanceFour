@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174518-7641-HastingsMajoranaFourteenModeDistanceFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that every fermion-parity-stabilized Majorana code on at most fourteen modes that encodes at least one logical qubit has distance less than four. Equivalently, in the binary stabilizer description, for every natural number $n\\le 14$ and every subspace $C$ satisfying the conditions below, there exists $v\\in C^\\perp\\setminus C$ with Hamming weight $\\operatorname{wt}(v)<4$.",
+          "title": "Hastings’s conjecture on distance-four Majorana codes with at most fourteen modes",
+          "value": "Distance four suffices to correct an error on a single Majorana mode under the paper’s parity convention. The lower bound, together with Hastings’s sixteen-mode construction, determines the smallest number of modes for distance four and a positive logical-qubit count."
+        },
+        "zh": {
+          "statement": "证明或否证下列命题。在至多十四个马约拉纳模上，若稳定子群包含费米子宇称算符且编码至少一个逻辑量子比特，则码距小于四。在二元稳定子描述中，对每个满足 $n\\le 14$ 的自然数 $n$ 及每个满足下述条件的子空间 $C$，存在 $v\\in C^\\perp\\setminus C$，使其汉明重量 $\\operatorname{wt}(v)<4$。",
+          "title": "Hastings 关于至多十四模的马约拉纳稳定子码达不到距离四的猜想",
+          "value": "在论文的宇称约定下，距离四足以纠正单个马约拉纳模上的错误。这个下界与 Hastings 的十六模构造共同确定了码距为四且逻辑量子比特数为正时所需的最少模数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthew B. Hastings"
+        ],
+        "locator": "Section II.B, PDF p. 5, the paragraph beginning “Eq. II.4 shows” and ending “the minimum number of modes to have d = 4, K > 0” (c.tex, lines 272–273).",
+        "path": "README.md",
+        "prior_credit": "Matthew B. Hastings proposed the lower bound after a non-exhaustive search with fourteen modes and six independent stabilizers. His sixteen-mode Hamming Majorana code in the same section attains distance four with three logical qubits. TrureTuring’s cited fixed Lean declaration proves the lower bound for all parity-stabilized codes with at most fourteen modes and a positive logical-qubit count.",
+        "revision": "9245987d835a446f3aabed10193e552449827c98",
+        "sha256": "71353bd14448354bdc06c2079f1424b933b87ae5defdc08f319fe8fe777c7cfe"
+      },
+      "state": "preparing",
+      "target_digest": "efd099d80decc8fc7268d76f447c4ea384e42f7b4105f6297315da1ee40547a7"
+    }
+  }
 }
